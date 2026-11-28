@@ -1,0 +1,15 @@
+{
+  "name": "代行の橋渡し",
+  "id": "asteain-figma-daikou",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:38600"]
+  },
+  "documentAccess": "dynamic-page"
+}

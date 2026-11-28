@@ -1,0 +1,47 @@
+<!-- プラグインの窓。橋渡しサーバーから命令を受け取って本体 (code.js) へ渡し、結果を送り返す。
+     本体の側からはネットワークに出ないので、やりとりはすべてここを通る。 -->
+<div style="font: 12px/1.6 sans-serif; padding: 8px">
+  <div id="status">起動中</div>
+  <div id="last" style="color: #777"></div>
+  <div style="color: #777; margin-top: 8px">この窓を閉じると、代行は止まります。</div>
+</div>
+<script>
+  const SERVER = "http://localhost:38600";
+  const show = (text) => { document.getElementById("status").textContent = text; };
+  const post = (path, body) => fetch(SERVER + path, { method: "POST", body: JSON.stringify(body) });
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  window.onmessage = (event) => {
+    const message = event.data.pluginMessage;
+    if (message.type === "hello") {
+      post("/hello", message).catch(() => {});
+    } else if (message.type === "result") {
+      post("/result", message).catch(() => show("結果を返せなかった"));
+      let outcome = "失敗";
+      if (message.ok) outcome = "完了";
+      document.getElementById("last").textContent = `直前の命令: ${message.command} (${outcome})`;
+      show("命令を待っています");
+    }
+  };
+
+  async function loop() {
+    parent.postMessage({ pluginMessage: { type: "hello" } }, "*");
+    while (true) {
+      try {
+        const response = await fetch(SERVER + "/next");
+        if (response.status === 200) {
+          const job = await response.json();
+          show(`実行中: ${job.command}`);
+          parent.postMessage({ pluginMessage: job }, "*");
+        } else {
+          show("命令を待っています");
+        }
+      } catch (error) {
+        show("サーバーにつながりません。5 秒後にやり直します");
+        await sleep(5000);
+        parent.postMessage({ pluginMessage: { type: "hello" } }, "*");
+      }
+    }
+  }
+  loop();
+</script>
