@@ -18,6 +18,21 @@ body {
   flex-direction: column;
   align-items: center;
   font-feature-settings: "palt" 1;
+  /* asteain は太さが 1 つなので、見出しなどの太字指定でブラウザが線を機械的に太らせるのを止める。
+     太らせると、込んだ漢字 (言・語・機 など) のすき間が埋まる。 */
+  font-synthesis-weight: none;
+}
+
+/* 見出しと表の見出しも太字にしない。太字のままだと、asteain の字は細く、未収録で代替フォントに
+   落ちた漢字だけが太くなって、1 行の中で太さがそろわない。 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+th {
+  font-weight: normal;
 }
 
 button,
@@ -155,7 +170,6 @@ textarea {
 
 .conversion-table caption {
   margin-bottom: 10px;
-  font-weight: bold;
 }
 
 .conversion-table th,
@@ -519,7 +533,6 @@ iframe[src$="footer.html"] {
 
 [data-theme="rich"] .menu a {
   color: inherit;
-  font-weight: 600;
   display: block;
 }
 
@@ -594,7 +607,6 @@ iframe[src$="footer.html"] {
   background: var(--rich-surface-strong);
   box-shadow: var(--rich-shadow-soft);
   color: var(--rich-accent-strong);
-  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
