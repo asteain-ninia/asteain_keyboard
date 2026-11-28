@@ -5,11 +5,6 @@
 
 :root {
   --w: 40;
-  --toggle-bg: #f4f4f4;
-  --toggle-fg: #1a1a1a;
-  --toggle-border: #999;
-  --toggle-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  --toggle-ring: rgba(20, 90, 110, 0.4);
 }
 
 body {
@@ -227,62 +222,13 @@ iframe[src$="footer.html"] {
   background: transparent;
 }
 
-/* ページ内のピル型トグル（ひらがな/カタカナ切替など） */
-.mode-toggle {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--toggle-border);
-  background: var(--toggle-bg);
-  color: var(--toggle-fg);
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: var(--toggle-shadow);
-}
-
-.mode-toggle:focus-visible {
-  outline: 2px solid var(--toggle-ring);
-  outline-offset: 2px;
-}
-
+/* テーマ切り替えボタン。右上に固定するだけで、見た目はブラウザ既定のままにする
+   (リッチ表示では下の共通のボタン装飾が掛かる)。 */
 .theme-toggle {
   position: fixed;
-  top: 14px;
-  right: 14px;
+  top: 8px;
+  right: 8px;
   z-index: 999;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--toggle-border);
-  background: var(--toggle-bg);
-  color: var(--toggle-fg);
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: var(--toggle-shadow);
-  transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.theme-toggle:hover {
-  transform: translateY(-1px);
-}
-
-.theme-toggle:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-}
-
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--toggle-ring);
-  outline-offset: 2px;
-}
-
-@media (max-width: 720px) {
-  .theme-toggle {
-    top: 10px;
-    right: 10px;
-    font-size: 12px;
-    padding: 7px 12px;
-  }
 }
 
 [data-theme="rich"] {
@@ -300,11 +246,6 @@ iframe[src$="footer.html"] {
   --rich-shadow-soft: 0 8px 18px rgba(16, 22, 30, 0.18);
   --rich-shadow-lift: 0 18px 32px rgba(16, 22, 30, 0.18);
   --rich-key-shadow: 0 8px 14px rgba(16, 22, 30, 0.16);
-  --toggle-bg: rgba(255, 255, 255, 0.92);
-  --toggle-fg: #1c1f24;
-  --toggle-border: rgba(20, 30, 40, 0.22);
-  --toggle-shadow: 0 10px 30px rgba(16, 22, 30, 0.24);
-  --toggle-ring: rgba(11, 101, 113, 0.45);
 }
 
 [data-theme="rich"] body {
@@ -624,6 +565,8 @@ iframe[src$="footer.html"] {
 }
 
 [data-theme="rich"] .theme-toggle {
+  /* 行の高さを詰めて、ページ上端の余白 (狭い画面で 22px) の中に収める */
+  line-height: 1;
   backdrop-filter: blur(8px);
   border-color: var(--rich-border-strong);
 }

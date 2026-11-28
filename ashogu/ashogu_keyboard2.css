@@ -36,15 +36,17 @@
   width: 100%;
 }
 
-.kb2-head {
+/* 表示切り替えボタン。PC 表示では、右上のテーマ切り替えボタンと対になるよう左上に固定する。
+   縦書き切り替えは 180 音のページと同じく入力欄の下に残る。
+   ボタンの見た目はブラウザ既定のままにする (リッチ表示では style.css の共通の装飾が掛かる)。 */
+#layoutToggle {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+}
+
+.kb2-controls {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 8px;
-  box-sizing: border-box;
 }
 
 .kb2-editor {
@@ -59,24 +61,6 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-}
-
-/* 左上の表示切り替えボタン（テーマ切り替えボタンと同じ見た目） */
-.layout-toggle {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--toggle-border);
-  background: var(--toggle-bg);
-  color: var(--toggle-fg);
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: var(--toggle-shadow);
-}
-
-.layout-toggle:focus-visible {
-  outline: 2px solid var(--toggle-ring);
-  outline-offset: 2px;
 }
 
 /* ---------- キーボード本体（PC 表示） ---------- */
@@ -202,17 +186,31 @@ html[data-kb-mode="mobile"] {
   box-sizing: border-box;
 }
 
-[data-kb-mode="mobile"] .kb2-head {
+/* スマホ表示では入力欄を画面いっぱいに使うので、切り替えボタンは 2 つとも上端の帯に並べる */
+[data-kb-mode="mobile"] #layoutToggle {
+  position: static;
+}
+
+[data-kb-mode="mobile"] .kb2-controls {
+  order: -1;
+  align-self: stretch;
   flex: 0 0 auto;
-  flex-wrap: nowrap;
   gap: 6px;
   padding: 6px 8px;
   /* 右上に固定表示されるテーマ切り替えボタンを避ける */
   padding-right: 136px;
 }
 
-[data-kb-mode="mobile"] .kb2-head button {
+/* 右上のテーマ切り替えボタンも帯の中に収め、帯のボタンと高さをそろえる */
+[data-kb-mode="mobile"] .theme-toggle {
+  top: 6px;
+  right: 8px;
+}
+
+[data-kb-mode="mobile"] .kb2-controls button,
+[data-kb-mode="mobile"] .theme-toggle {
   font-size: 12px;
+  line-height: normal;
   padding: 7px 10px;
   white-space: nowrap;
 }
@@ -350,6 +348,11 @@ html[data-kb-mode="mobile"] {
   font-size: var(--kb-func-font, var(--kb-key-font));
 }
 
+/* space と Enter は文字を入れるキーでもあるが、印字は BackSpace と同じ大きさにする */
+[data-kb-mode="mobile"] .kb2-page .spacer--func .button.functionButton {
+  font-size: var(--kb-label-font);
+}
+
 [data-kb-mode="mobile"] .kb2-page .numpad .button {
   font-size: var(--kb-num-font, var(--kb-key-font));
 }
@@ -473,6 +476,17 @@ html[data-kb-mode="mobile"] {
 [data-theme="rich"] .kb2-page {
   --kb-surface: #fbf6ee;
   --kb-line: rgba(24, 32, 40, 0.24);
+}
+
+/* 左上の表示切り替えボタンを、右上のテーマ切り替えボタンと同じ高さにする */
+[data-kb-mode="desktop"][data-theme="rich"] #layoutToggle {
+  line-height: 1;
+}
+
+/* 幅 360px の画面でも帯の 3 つのボタンが重ならないよう、リッチ表示の広い左右の余白を詰める */
+[data-kb-mode="mobile"][data-theme="rich"] .kb2-controls button,
+[data-kb-mode="mobile"][data-theme="rich"] button.theme-toggle {
+  padding: 7px 10px;
 }
 
 [data-kb-mode="mobile"][data-theme="rich"] body.kb2-page {

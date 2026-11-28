@@ -2,7 +2,8 @@
   新体アソーグ文字標準（ashogu_keyboard2）のスマホ対応。
 
   やっていること
-    1. スマホ判定（自動 / スマホ固定 / PC 固定 を左上のボタンで切り替え、選択は保存）
+    1. スマホ判定（ふだんは自動。表示切り替えボタンで PC 表示とスマホ表示を入れ替えられ、
+       自動判定と違う表示を選んだときだけその選択を保存する）
     2. スマホ表示のときは textarea を readonly + inputmode="none" にして
        OS のソフトウェアキーボードが開かないようにする
        （basic.js の「blur したら focus し直す」も data-kb-input で無効化する）
@@ -17,13 +18,9 @@
   const root = document.documentElement;
   const body = document.body;
   const STORAGE_KEY = "asteain-kb2-layout";
-  const MODES = ["auto", "mobile", "desktop"];
-  const LABELS = { auto: "自動", mobile: "スマホ", desktop: "PC" };
-  const TITLES = {
-    auto: "表示: 自動判定（押すとスマホ表示に固定）",
-    mobile: "表示: スマホ固定（押すとPC表示に固定）",
-    desktop: "表示: PC固定（押すと自動判定に戻る）",
-  };
+  const MODES = ["mobile", "desktop"];
+  // ボタンの刻印は、今の表示から押したときに移る先を書く
+  const LABELS = { mobile: "PC表示に切り替え", desktop: "スマホ表示に切り替え" };
 
   const textarea = document.getElementById("textarea");
   const keyboard = document.querySelector(".kb2-keyboard");
@@ -36,21 +33,26 @@
 
   // ---------- 表示モード ----------
 
+  // 保存してある表示の固定。null は固定なし（自動判定に従う）
   const readPreference = () => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (MODES.includes(stored)) {
         return stored;
       }
-      return "auto";
+      return null;
     } catch (error) {
-      return "auto";
+      return null;
     }
   };
 
   const writePreference = (value) => {
     try {
-      localStorage.setItem(STORAGE_KEY, value);
+      if (value === null) {
+        localStorage.removeItem(STORAGE_KEY);
+      } else {
+        localStorage.setItem(STORAGE_KEY, value);
+      }
     } catch (error) {
       // プライベートモード等で保存できなくても表示自体は切り替える
     }
@@ -58,7 +60,7 @@
 
   let preference = readPreference();
 
-  const detectMobile = () => {
+  const detectMode = () => {
     const coarse =
       window.matchMedia &&
       (window.matchMedia("(any-pointer: coarse)").matches ||
@@ -66,20 +68,20 @@
     const touch = navigator.maxTouchPoints > 0;
     const shortSide = Math.min(window.innerWidth, window.innerHeight);
     if ((coarse || touch) && shortSide <= 900) {
-      return true;
+      return "mobile";
     }
     // タッチ判定に漏れても極端に狭い窓なら縦長端末とみなす
-    return window.innerWidth <= 620;
-  };
-
-  const resolveMode = () => {
-    if (preference !== "auto") {
-      return preference;
-    }
-    if (detectMobile()) {
+    if (window.innerWidth <= 620) {
       return "mobile";
     }
     return "desktop";
+  };
+
+  const resolveMode = () => {
+    if (preference !== null) {
+      return preference;
+    }
+    return detectMode();
   };
 
   /*
@@ -185,9 +187,7 @@
     if (!layoutToggle) {
       return;
     }
-    layoutToggle.textContent = LABELS[preference];
-    layoutToggle.title = TITLES[preference];
-    layoutToggle.setAttribute("aria-label", TITLES[preference]);
+    layoutToggle.textContent = LABELS[root.dataset.kbMode];
   };
 
   const updateViewportUnit = () => {
@@ -501,7 +501,16 @@
 
   if (layoutToggle) {
     layoutToggle.addEventListener("click", () => {
-      preference = MODES[(MODES.indexOf(preference) + 1) % MODES.length];
+      let next = "mobile";
+      if (root.dataset.kbMode === "mobile") {
+        next = "desktop";
+      }
+      // 自動判定と同じ表示を選んだときは固定をやめ、自動判定に戻す
+      if (next === detectMode()) {
+        preference = null;
+      } else {
+        preference = next;
+      }
       writePreference(preference);
       applyMode();
     });
