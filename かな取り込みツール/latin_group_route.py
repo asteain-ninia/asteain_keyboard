@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Figma の SVG 書き出し (id 付き) から、ラテン文字ページのグリフを切り出す。
+"""Figma の SVG 書き出し (id 付き) から、ラテン文字ページと漢字のページのグリフを切り出す。
 
-  python latin_group_route.py <書き出した.svg> <出力ディレクトリ>            … 拡張の升の字すべて
-  python latin_group_route.py <書き出した.svg> <出力ディレクトリ> A g …      … ASCII の段の、挙げた字だけ
+  python latin_group_route.py <書き出した.svg> <出力ディレクトリ>            … 字の名前が付いた升の字すべて
+  python latin_group_route.py <書き出した.svg> <出力ディレクトリ> A 式 …     … 挙げた字だけ (ASCII の段の字も挙げられる)
 
 かな (kana_group_route.py) と違い、**字の同定にレイヤー名を使わない**。
 黒い図形を 1 個ずつ「中心が載っている升」に割り当て、升ごとに合成する。
-字のグループが崩れていても、名前が仮のままでも、升に載っていれば拾える。
+字のグループが崩れていても、名前が仮のままでも、グループに入れずページの直下へ
+裸で置いてあっても、升に載っていれば拾える。
 
 升がどの字かは、ガイドから決める。
   拡張の升 … 升の名前が `À U+C0` のように「字と符号位置」になっている。
@@ -15,6 +16,8 @@
 
 ASCII は字を挙げたときだけ、挙げた字だけを出す。ASCII の字は左右のベアリングを
 手で調整してあり、取り込むと家風の一律 2.5 に戻るので、描き直した字だけを選んで入れる。
+字の名前が付いた升も、字を挙げると挙げた字だけになる。描きかけの字が同じページに
+あるときに、仕上がった字だけを選ぶのに使う。
 
 升は 56×64 で、縦は 128 刻み (升の上にお手本の段が挟まる)。ベースラインより
 下へ出る部分 (ç・þ・ý など) は升の下にはみ出すので、升の上端から 96 までを
@@ -116,16 +119,19 @@ def main():
     kg.MASKS = collect_masks(root)
 
     if wanted:
-        cells = [c for c in ascii_cells(root) if c[1] in wanted]
+        cells = [c for c in ascii_cells(root) + named_cells(root) if c[1] in wanted]
         for ch in wanted:
             if ch not in [c[1] for c in cells]:
-                print(f"!! 「{ch}」の升が ASCII の段に見つからない")
+                print(f"!! 「{ch}」の升が見つからない")
     else:
         cells = named_cells(root)
 
-    tops = [c for c in root if c.tag == NS + "g"]
-    if len(tops) == 1:
-        tops = list(tops[0])  # 書き出しの最上位 (Group 2 など) を 1 段はがす
+    # 最上位の要素。グループに入れずページの直下へ裸で置いた図形 (rect や path) も拾う。
+    tops = list(root)
+    groups = [c for c in tops if c.tag == NS + "g"]
+    if len(groups) == 1:
+        # 書き出しの最上位 (Group 2 など) を 1 段はがす
+        tops = [c for c in tops if c is not groups[0]] + list(groups[0])
 
     pieces = defaultdict(list)
     outside = 0

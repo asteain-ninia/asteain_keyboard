@@ -14,6 +14,8 @@ latin1 = [g for g in font.glyphs() if 0xC0 <= g.unicode <= 0xFF]
 print("glyphs total = %d" % total)
 print("kana (3040-31FF) = %d / ext (1B1xx) = %d" % (len(kana_bmp), len(kana_ext)))
 print("latin-1 supplement (00C0-00FF) = %d" % len(latin1))
+kanji = [g for g in font.glyphs() if 0x4E00 <= g.unicode <= 0x9FFF]
+print("kanji (4E00-9FFF) = %d" % len(kanji))
 
 a = font["a"]
 print("ASCII 'a': width=%d (expect 1248)" % a.width)
