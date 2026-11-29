@@ -62,7 +62,7 @@ python kana_svg_route.py rows_urls.json rows.json "../グリフsvg/かなもじ"
 #    5 番目の引数が字送りの規則。family = 家風準拠 (これが本採用)
 #    6 番目以降は追加の図面フォルダ。図面は毎回すべて渡す (渡さなかった図面の字は、
 #    自動生成で上書きされることがある)
-ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助"
+ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助" "../グリフsvg/漢字/表題" "../グリフsvg/漢字/サイト"
 
 # ⑤ 検証
 ffpython verify_font.py ../asteain.ttf
@@ -194,7 +194,7 @@ Figma の**書き出しパネルで SVG を選び、設定 (…) の「Include "
 
 ```sh
 python kana_group_route.py "<書き出した.svg>" "../グリフsvg/かなもじ"
-ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助"
+ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助" "../グリフsvg/漢字/表題" "../グリフsvg/漢字/サイト"
 ffpython verify_font.py ../asteain.ttf
 python bearings.py ../asteain.ttf
 python coverage.py ../asteain.ttf
@@ -281,7 +281,7 @@ python latin_group_route.py "<書き出した.svg>" "../グリフsvg/ラテン�
 # ASCII の段は、描き直した字だけを挙げて切り出す (描き直した字は毎回すべて挙げる)
 python latin_group_route.py "<書き出した.svg>" "../グリフsvg/ラテン文字/ASCII" A
 
-ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助"
+ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助" "../グリフsvg/漢字/表題" "../グリフsvg/漢字/サイト"
 ffpython verify_font.py ../asteain.ttf
 python bearings.py ../asteain.ttf
 python coverage.py ../asteain.ttf
@@ -333,8 +333,9 @@ ASCII の字は 2025-10 に手作業で取り込んだもので、E・U・N・i�
 ## 漢字のページの取り込み
 
 漢字のガイドは、升の名前が `式 U+5F0F` のように字と符号位置になっているので、ラテン文字と同じ
-[latin_group_route.py](latin_group_route.py) で切り出す。2026-11-28 時点で、表題の 10 字
-(式・人・工・言・語・統・一・入・力・機) を収録済み。
+[latin_group_route.py](latin_group_route.py) で切り出す。2026-11-29 時点で、表題の 10 字
+(式・人・工・言・語・統・一・入・力・機) と、サイトの組の 1 段目の 20 字
+(音・見・字・小・正・文・角・記・形・新・体・半・風・安・界・号・助・全・対・配) を収録済み。
 
 ```sh
 # 図面を SVG にする。代行プラグイン (../figma代行) がつながっていれば、書き出しパネルを使わずに取れる。
@@ -342,9 +343,11 @@ ASCII の字は 2025-10 に手作業で取り込んだもので、E・U・N・i�
 node ../figma代行/send.mjs snapshot "<「漢字」ページの ID>" "<書き出した.svg>"
 
 # 仕上がった字だけを挙げて切り出す。字を挙げなければ、描いてある字がすべて出る。
+# 組ごとに、その組の仕上がった字を毎回すべて挙げる (挙げなかった字は、その組の一覧から消える)。
 python latin_group_route.py "<書き出した.svg>" "../グリフsvg/漢字/表題" 式 人 工 言 語 統 一 入 力 機
+python latin_group_route.py "<書き出した.svg>" "../グリフsvg/漢字/サイト" 音 見 字 小 正 文 角 記 形 新 体 半 風 安 界 号 助 全 対 配
 
-ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助" "../グリフsvg/漢字/表題"
+ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助" "../グリフsvg/漢字/表題" "../グリフsvg/漢字/サイト"
 ```
 
 - **出力先のフォルダは、字の組ごとに分ける** (`グリフsvg/漢字/表題`、`グリフsvg/漢字/サイト`、`グリフsvg/漢字/1年` …)。
