@@ -9,96 +9,212 @@
 
 <body style="align-items: left;">
   <h1>asteain式人工言語統一フォント入力機</h1>
-  <ul class="menu" style="font-size:24px;">
-    <li data-ico="Q"> <a href="ASCII/QWERTY.html">QWERTY配列ASCII</a> </li>
-    <li data-ico="A"> <a href="ASCII/ASCII.html">ASCII</a> </li>
-    <li data-ico="あ"> <a href="かな文字/QWERTY.html">QWERTY配列ひらがな/カタカナ</a> </li>
-    <li data-ico="あ"> <a href="かな文字/かな文字.html">ひらがな/カタカナ50音</a> </li>
-    <li data-ico="󲟤"> <a href="arka/arka.html">幻字</a> </li>
-    <li data-ico="🚫"> <a href="liparxe/liparxe.html">リパーシェ（未対応）</a> </li>
-    <li data-ico="🚫"> <a href="shaleian/shaleian.html">シャレイア文字（未対応）</a> </li>
-    <li data-ico="󲼅"> <a href="derle/derle_large.html">デーレ文字（正文字）</a> </li>
-    <li data-ico="󲽅"> <a href="derle/derle_small.html">デーレ文字（小文字）</a> </li>
-    <li data-ico="󲨁"> <a href="ashogu/ashogu_keyboard.html">新体アソーグ文字180音</a> </li>
-    <li data-ico="󲨁"> <a href="ashogu/ashogu_keyboard2.html">新体アソーグ文字標準</a> </li>
-    <li data-ico="󲫖"> <a href="zairo/zairo.html">QWERTY配列風ザイロ文字</a> </li>
-    <li data-ico="󲫖"> <a href="zairo/zairo2.html">観界板ザイロ文字</a> </li>
-    <li data-ico="🚫"> <a href="ashogu/inscriptional_ashogu_keyboard.html">刻印体アソーグ文字180音（未対応）</a> </li>
-    <li data-ico="🚫"> <a href="ashogu/inscriptional_ashogu_keyboard2.html">刻印体アソーグ文字標準（未対応）</a> </li>
-    <li data-ico="󲴁"> <a href="queso/modernQueso_keyboard.html">新笈霜語</a> </li>
-    <li data-ico="🚫"> <a href="kinon/kinon.html">キノン文字（未対応）</a> </li>
-    <hr>
-    <li data-ico="t󲜐"> <a href="arka/arkaConverter.html">幻字変換器</a> </li>
-    <li data-ico="d󲽅"> <a href="derle/derleConverter_small.html">デーレ文字（小文字）変換器</a> </li>
-    <hr>
-  </ul>
+  <div class="switch-buttons" style="display: flex; gap: 8px; font-size: 20px;">
+    <button id="top-menu" type="button">入力機</button>
+    <button id="top-sample" type="button">フォント収録領域サンプル</button>
+  </div>
 
-  <h1>asteainフォント収録領域サンプル</h1>
-  <div id="glyph-sample-wrapper"
-    style="display: flex; flex-direction: column; font-family: 'asteain'; font-size: 24px;">
-    <section>
-      <h3>ASCII U+00020 ~ U+0007F</h3>
-      <p style="margin-bottom: 1em;">
-        A QUICK FOX JUMPS OVER THE LAZY DOG.<br>
-        a quick fox jumps over the lazy dog.<br>
-      </p>
-      <div id="ascii-sample-list" class="glyph-sample-section"></div>
+  <div id="panel-menu">
+    <ul class="menu" style="font-size:24px;">
+      <li data-ico="Q"> <a href="ASCII/QWERTY.html">QWERTY配列ASCII</a> </li>
+      <li data-ico="A"> <a href="ASCII/ASCII.html">ASCII</a> </li>
+      <li data-ico="あ"> <a href="かな文字/QWERTY.html">QWERTY配列ひらがな/カタカナ</a> </li>
+      <li data-ico="あ"> <a href="かな文字/かな文字.html">ひらがな/カタカナ50音</a> </li>
+      <li data-ico="󲟤"> <a href="arka/arka.html">幻字</a> </li>
+      <li data-ico="🚫"> <a href="liparxe/liparxe.html">リパーシェ（未対応）</a> </li>
+      <li data-ico="🚫"> <a href="shaleian/shaleian.html">シャレイア文字（未対応）</a> </li>
+      <li data-ico="󲼅"> <a href="derle/derle_large.html">デーレ文字（正文字）</a> </li>
+      <li data-ico="󲽅"> <a href="derle/derle_small.html">デーレ文字（小文字）</a> </li>
+      <li data-ico="󲨁"> <a href="ashogu/ashogu_keyboard.html">新体アソーグ文字180音</a> </li>
+      <li data-ico="󲨁"> <a href="ashogu/ashogu_keyboard2.html">新体アソーグ文字標準</a> </li>
+      <li data-ico="󲫖"> <a href="zairo/zairo.html">QWERTY配列風ザイロ文字</a> </li>
+      <li data-ico="󲫖"> <a href="zairo/zairo2.html">観界板ザイロ文字</a> </li>
+      <li data-ico="🚫"> <a href="ashogu/inscriptional_ashogu_keyboard.html">刻印体アソーグ文字180音（未対応）</a> </li>
+      <li data-ico="🚫"> <a href="ashogu/inscriptional_ashogu_keyboard2.html">刻印体アソーグ文字標準（未対応）</a> </li>
+      <li data-ico="󲴁"> <a href="queso/modernQueso_keyboard.html">新笈霜語</a> </li>
+      <li data-ico="🚫"> <a href="kinon/kinon.html">キノン文字（未対応）</a> </li>
       <hr>
-    </section>
-    <section>
-      <h3>ラテン1補助 U+000A0 ~ U+000FF</h3>
-      <div id="latin1-sample-list" class="glyph-sample-section"></div>
+      <li data-ico="t󲜐"> <a href="arka/arkaConverter.html">幻字変換器</a> </li>
+      <li data-ico="d󲽅"> <a href="derle/derleConverter_small.html">デーレ文字（小文字）変換器</a> </li>
       <hr>
-    </section>
-    <section>
-      <h3>ひらがな/カタカナ U+03041 ~ U+030FF</h3>
-      <p style="margin-bottom: 1em;">
-        かなくみあわせ　ほねおれそ　もしやちえに　ひらけぬゆめへ　つまり　このいろは　うたをよむ　さんぷるてきすと<br>
-        カナクミアワセ　ホネオレソ　モシヤチエニ　ヒラケヌユメヘ　ツマリ　コノイロハ　ウタヲヨム　サンプルテキスト<br>
-        ｶﾅｸﾐｱﾜｾ ﾎﾈｵﾚｿ ﾓｼﾔﾁｴﾆ ﾋﾗｹﾇﾕﾒﾍ ﾂﾏﾘ ｺﾉｲﾛﾊ ｳﾀｦﾖﾑ ｻﾝﾌﾟﾙﾃｷｽﾄ<br>
-      </p>
-      <p style="font-family: system-ui, sans-serif; font-size: 14px; margin-bottom: 1em; opacity: 0.7;">
-        安見すや「<a href="https://www.nicovideo.jp/watch/sm46059413" target="_blank" rel="noopener"
-          style="color: inherit;">さんぷるてきすと</a>」
-      </p>
-      <div id="kana-sample-list" class="glyph-sample-section"></div>
-      <hr>
-    </section>
-    <section>
-      <h3>かな拡張 U+031F0 ~ U+031FF</h3>
-      <div id="kana-ext-list" class="glyph-sample-section"></div>
-      <hr>
-    </section>
-    <section>
-      <h3>かな拡張A・B U+1B120 ~ U+1B167（飛び飛び）</h3>
-      <div id="kana-ext-scattered" class="glyph-sample-section"></div>
-      <hr>
-    </section>
-    <section>
-      <h3>和字記号 U+03000 ~ U+0303F</h3>
-      <div id="jp-symbol-list" class="glyph-sample-section"></div>
-      <hr>
-    </section>
-    <section>
-      <h3>全角形 U+0FF01 ~ U+0FF5E</h3>
-      <div id="fullwidth-list" class="glyph-sample-section"></div>
-      <hr>
-    </section>
-    <section>
-      <h3>半角カタカナ・和文記号 U+0FF61 ~ U+0FF9F</h3>
-      <div id="halfwidth-kana-list" class="glyph-sample-section"></div>
-      <hr>
-    </section>
-    <section>
-      <h3>PUA U+F2700 ~ U+F33FF</h3>
-      <div id="pua-sample-list" class="glyph-sample-section"></div>
-      <hr>
-    </section>
+    </ul>
+  </div>
+
+  <div id="panel-sample" style="align-self: stretch;">
+    <div id="area-buttons" class="switch-buttons"
+      style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 18px; margin: 16px 0 8px;"></div>
+    <p class="switch-buttons" style="font-size: 16px; margin: 0 0 16px;">
+      <button id="missing-toggle" type="button">未収録字のグリフを表示する</button>
+    </p>
+
+    <!-- 区分ごとの見本。見出しと升は下のスクリプトが「区分一覧」から作る。
+         例文は各区分の最初の段落に書く（未収録の字は豆腐に差し替わる）。出典の添え書きは 2 つ目の段落に書く。 -->
+    <div id="glyph-sample-wrapper"
+      style="display: flex; flex-direction: column; font-family: 'asteain'; font-size: 24px;">
+      <section id="ascii">
+        <h3></h3>
+        <p style="margin-bottom: 1em;">
+          THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG.<br>
+          the quick brown fox jumps over the lazy dog.<br>
+        </p>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="latin1">
+        <h3></h3>
+        <p style="margin-bottom: 1em;">
+          Falsches Üben von Xylophonmusik quält jeden größeren Zwerg.<br>
+          Zwölf Boxkämpfer jagten Eva quer über den Sylter Deich.<br>
+          El pingüino Wenceslao hizo kilómetros bajo exhaustiva lluvia y frío, añoraba a su querido cachorro.<br>
+          l'île exiguë　Où l'obèse jury mûr　Fête l'haï volapük,　Âne ex aéquo au whist,　Ôtez ce vœu déçu.<br>
+          Kæmi ný öxi hér ykist þjófum nú bæði víl og ádrepa.<br>
+          Sævör grét áðan því úlpan var ónýt.<br>
+        </p>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="kana">
+        <h3></h3>
+        <p style="margin-bottom: 1em;">
+          かなくみあわせ　ほねおれそ　もしやちえに　ひらけぬゆめへ　つまり　このいろは　うたをよむ　さんぷるてきすと<br>
+          カナクミアワセ　ホネオレソ　モシヤチエニ　ヒラケヌユメヘ　ツマリ　コノイロハ　ウタヲヨム　サンプルテキスト<br>
+          ｶﾅｸﾐｱﾜｾ ﾎﾈｵﾚｿ ﾓｼﾔﾁｴﾆ ﾋﾗｹﾇﾕﾒﾍ ﾂﾏﾘ ｺﾉｲﾛﾊ ｳﾀｦﾖﾑ ｻﾝﾌﾟﾙﾃｷｽﾄ<br>
+        </p>
+        <p style="font-family: system-ui, sans-serif; font-size: 14px; margin-bottom: 1em; opacity: 0.7;">
+          安見すや「<a href="https://www.nicovideo.jp/watch/sm46059413" target="_blank" rel="noopener"
+            style="color: inherit;">さんぷるてきすと</a>」
+        </p>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="kana-ext">
+        <h3></h3>
+        <p style="margin-bottom: 1em;">
+          シロカニペ ランラン ピㇱカン　コンカニペ ランラン ピㇱカン<br>
+          イランカラㇷ゚テ　アイヌ モシㇼ　カムイ ユカㇻ　ピㇼカ<br>
+        </p>
+        <p style="font-family: system-ui, sans-serif; font-size: 14px; margin-bottom: 1em; opacity: 0.7;">
+          知里幸恵『アイヌ神謡集』・アイヌ語の語
+        </p>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="kana-ext-scattered">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="halfwidth-kana">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="kanji">
+        <h3></h3>
+        <p style="margin-bottom: 1em;">
+          あのイーハトーヴォのすきとおった風、夏でも底に冷たさをもつ青いそら、<br>
+          うつくしい森で飾られたモリーオ市、郊外のぎらぎらひかる草の波。<br>
+          色は匂へど　散りぬるを　我が世誰ぞ　常ならむ　有為の奥山　今日越えて　浅き夢見じ　酔ひもせず<br>
+          天地玄黄　宇宙洪荒　日月盈昃　辰宿列張<br>
+        </p>
+        <p style="font-family: system-ui, sans-serif; font-size: 14px; margin-bottom: 1em; opacity: 0.7;">
+          宮沢賢治『ポラーノの広場』・いろは歌・千字文
+        </p>
+        <div id="kanji-sets"></div>
+        <hr>
+      </section>
+      <section id="jp-symbol">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="fullwidth">
+        <h3></h3>
+        <p style="margin-bottom: 1em;">
+          ＴＨＥ　ＱＵＩＣＫ　ＢＲＯＷＮ　ＦＯＸ　ＪＵＭＰＳ　ＯＶＥＲ　ＴＨＥ　ＬＡＺＹ　ＤＯＧ．<br>
+          ｔｈｅ　ｑｕｉｃｋ　ｂｒｏｗｎ　ｆｏｘ　ｊｕｍｐｓ　ｏｖｅｒ　ｔｈｅ　ｌａｚｙ　ｄｏｇ．<br>
+        </p>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="arka">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="ashogu">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="zairo">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="queso">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="derle">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+      <section id="others">
+        <h3></h3>
+        <div class="glyph-sample-section"></div>
+        <hr>
+      </section>
+    </div>
   </div>
   <!-- 収録一覧の控え。file:// で開くと fetch が使えないので、そのときはこれを使う -->
   <script src="font_coverage.js"></script>
+  <!-- 漢字の組（Figma のガイドと同じ並び） -->
+  <script src="kanji_sets.js"></script>
   <script>
-    // 各ブロックを 16 文字ずつの行で一覧表示する（飛び飛びの領域だけは一覧で並べる）
+    // 割り当てが飛び飛びの領域は、範囲ではなくこの一覧で並べる。
+    // 未定義のコードポイントまで豆腐にすると、未収録の字と見分けが付かないため。
+    const KANA_EXT = [
+      0x1B120, 0x1B121, 0x1B122,
+      0x1B132, 0x1B150, 0x1B151, 0x1B152,
+      0x1B155, 0x1B164, 0x1B165, 0x1B166, 0x1B167,
+    ];
+
+    // 区分の一覧。id は上の section の id。各区分の見出しと升は、ここから作る。
+    // 範囲は 16 字ずつの段で並べ、一覧があればその字だけを並べる。漢字は組ごとに並べる。
+    const 区分一覧 = [
+      { id: 'ascii', 名前: 'ASCII', 範囲: [0x21, 0x7E] },
+      { id: 'latin1', 名前: 'ラテン1補助', 範囲: [0xA0, 0xFF] },
+      { id: 'kana', 名前: 'ひらがな/カタカナ', 範囲: [0x3041, 0x30FF] },
+      { id: 'kana-ext', 名前: 'かな拡張', 範囲: [0x31F0, 0x31FF] },
+      { id: 'kana-ext-scattered', 名前: 'かな拡張A・B', 範囲: [0x1B120, 0x1B167], 一覧: KANA_EXT, 添え書き: '（飛び飛び）' },
+      { id: 'halfwidth-kana', 名前: '半角カタカナ・和文記号', 範囲: [0xFF61, 0xFF9F] },
+      { id: 'kanji', 名前: '漢字', 範囲: [0x4E00, 0x9FFF], 漢字: true },
+      { id: 'jp-symbol', 名前: '和字記号', 範囲: [0x3000, 0x303F] },
+      { id: 'fullwidth', 名前: '全角形', 範囲: [0xFF01, 0xFF5E] },
+      { id: 'arka', 名前: '幻字', 範囲: [0xF2700, 0xF27FF] },
+      { id: 'ashogu', 名前: '新体アソーグ文字', 範囲: [0xF2A00, 0xF2AFF] },
+      { id: 'zairo', 名前: 'ザイロ文字', 範囲: [0xF2BB0, 0xF2BDF] },
+      { id: 'queso', 名前: '新笈霜語', 範囲: [0xF2D00, 0xF2D6F] },
+      { id: 'derle', 名前: 'デーレ文字', 範囲: [0xF2F00, 0xF2FCF] },
+    ];
+
+    // 領域の切り替えボタン。1 つのボタンで、近い区分をまとめて出す。
+    // others は、どの区分の範囲にも入らない収録字（空白・豆腐など）をまとめた区分。
+    const 領域一覧 = [
+      { id: 'latin', 名前: 'ラテン文字', 区分: ['ascii', 'latin1'] },
+      { id: 'kana', 名前: 'かな', 区分: ['kana', 'kana-ext', 'kana-ext-scattered', 'halfwidth-kana'] },
+      { id: 'kanji', 名前: '漢字', 区分: ['kanji'] },
+      { id: 'symbol', 名前: '和字記号・全角形', 区分: ['jp-symbol', 'fullwidth'] },
+      { id: 'arka', 名前: '幻字', 区分: ['arka'] },
+      { id: 'ashogu', 名前: '新体アソーグ文字', 区分: ['ashogu'] },
+      { id: 'zairo', 名前: 'ザイロ文字', 区分: ['zairo'] },
+      { id: 'queso', 名前: '新笈霜語', 区分: ['queso'] },
+      { id: 'derle', 名前: 'デーレ文字', 区分: ['derle'] },
+      { id: 'others', 名前: 'その他', 区分: ['others'] },
+    ];
 
     // asteain.woff の cmap テーブル（収録コードポイントの一覧表）を直接読んで、
     // 収録済みコードポイントの Set を返す。全域を持つ format 12 だけ読めば足りる。
@@ -135,8 +251,35 @@
       return covered;
     }
 
+    // 生成済みの収録一覧 (font_coverage.js) を Set に開く
+    function coverageFromList() {
+      const set = new Set();
+      for (const [lo, hi] of window.ASTEAIN_COVERAGE) {
+        for (let cp = lo; cp <= hi; cp++) {
+          set.add(cp);
+        }
+      }
+      return set;
+    }
+
+    function codePointLabel(cp, digits) {
+      return 'U+' + cp.toString(16).toUpperCase().padStart(digits, '0');
+    }
+
     // 送り幅 0 の結合文字。単体で置くと直前の升に重なるので、空白を 1 つ添える
     const COMBINING = new Set([0x3099, 0x309A]);
+
+    // 未収録の字を出している所（升と例文）。ふだんは灰色の豆腐で、
+    // 「未収録字のグリフを表示する」を押している間は、代替フォントが描く字に入れ替える。
+    const 未収録の升 = [];
+
+    function markMissing(span, 字) {
+      span.textContent = '□';
+      span.style.color = 'gray';
+      span.style.opacity = '0.4';
+      span.title += '（未収録）';
+      未収録の升.push({ span, 字 });
+    }
 
     // 1 文字ぶんのマス。未収録なら灰色の豆腐に差し替える
     function makeCell(cp, covered) {
@@ -146,16 +289,13 @@
         prefix = ' ';
       }
       span.textContent = prefix + String.fromCodePoint(cp);
-      span.title = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
-      if (covered && !covered.has(cp)) {
-        span.textContent = '□';
-        span.style.color = 'gray';
-        span.style.opacity = '0.4';
-        span.title += '（未収録）';
+      span.title = codePointLabel(cp, 4);
+      if (!covered.has(cp)) {
+        markMissing(span, span.textContent);
       }
       span.style.display = 'inline-flex';
-      // 幅と同じだけ高さも決め打ちする。決めないと、豆腐（□）のように
-      // asteain に無い字を代替フォントが描いたときだけ行の高さが変わり、
+      // 幅と同じだけ高さも決め打ちする。決めないと、豆腐（□）や代替フォントの字のように
+      // asteain に無い字が入った升だけ行の高さが変わり、
       // リッチ表示で枠が付くと升の大きさがばらついて見える。
       span.style.width = '2em';
       span.style.height = '2em';
@@ -166,82 +306,223 @@
       return span;
     }
 
-    function renderRange(containerId, start, end, covered) {
-      const container = document.getElementById(containerId);
+    function makeRow(codePoints, covered) {
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.gap = '8px';
+      for (const cp of codePoints) {
+        row.appendChild(makeCell(cp, covered));
+      }
+      return row;
+    }
+
+    // 段を縦に積む入れ物。升を縮ませない代わりに、狭い画面ではここが横スクロールする
+    // （ページ全体が横に伸びてしまわないように）
+    function styleRows(container) {
       container.style.display = 'flex';
       container.style.flexDirection = 'column';
       container.style.gap = '4px';
-      // 升を縮ませない代わりに、狭い画面ではここが横スクロールする
-      // （ページ全体が横に伸びてしまわないように）
       container.style.overflowX = 'auto';
+    }
 
+    // 範囲を 16 文字ずつの段で並べる
+    function renderRange(container, start, end, covered) {
+      styleRows(container);
       const adjustedStart = start & ~0xF;
       const adjustedEnd = end | 0xF;
-
       for (let rowStart = adjustedStart; rowStart <= adjustedEnd; rowStart += 0x10) {
-        const row = document.createElement('div');
-        row.style.display = 'flex';
-        row.style.gap = '8px';
-
+        const codePoints = [];
         for (let offset = 0; offset < 0x10; offset++) {
-          row.appendChild(makeCell(rowStart + offset, covered));
+          codePoints.push(rowStart + offset);
         }
-
-        container.appendChild(row);
+        container.appendChild(makeRow(codePoints, covered));
       }
     }
 
-    // 割り当てが飛び飛びの領域は、範囲ではなくこの一覧で並べる。
-    // 未定義のコードポイントまで豆腐にすると、未収録の字と見分けが付かないため。
-    // 1B132・1B150〜1B152 はひらがな用なので、ひらがな収録時に点灯する。
-    const KANA_EXT = [
-      0x1B120, 0x1B121, 0x1B122,
-      0x1B132, 0x1B150, 0x1B151, 0x1B152,
-      0x1B155, 0x1B164, 0x1B165, 0x1B166, 0x1B167,
-    ];
-
-    function renderList(containerId, codePoints, covered) {
-      const container = document.getElementById(containerId);
+    function renderList(container, codePoints, covered) {
       container.style.display = 'flex';
       container.style.flexWrap = 'wrap';
       container.style.gap = '8px';
       container.style.overflowX = 'auto';
-
       for (const cp of codePoints) {
         container.appendChild(makeCell(cp, covered));
       }
     }
 
-    // 生成済みの収録一覧 (font_coverage.js) を Set に開く
-    function coverageFromList() {
-      if (!Array.isArray(window.ASTEAIN_COVERAGE)) {
-        return null;
+    // 漢字は範囲が 2 万字あるので、作る組ごとに並べる。升の並びは Figma のガイドと同じ（1 段 20 字）。
+    // 1 字でも収録した組は、未収録の字も含めて全部の升を出す。まだ 1 字も無い組は出さない。
+    function renderKanji(container, covered) {
+      for (const 組 of window.ASTEAIN_KANJI_SETS) {
+        const 字 = Array.from(組.段.join('')).map((ch) => ch.codePointAt(0));
+        const 収録数 = 字.filter((cp) => covered.has(cp)).length;
+        if (収録数 === 0) {
+          continue;
+        }
+        const heading = document.createElement('h4');
+        heading.textContent = 組.名前 + '　' + 収録数 + ' / ' + 字.length + ' 字';
+        heading.style.margin = '0.8em 0 0.3em';
+        container.appendChild(heading);
+        const rows = document.createElement('div');
+        rows.className = 'glyph-sample-section';
+        styleRows(rows);
+        for (const 段 of 組.段) {
+          rows.appendChild(makeRow(Array.from(段).map((ch) => ch.codePointAt(0)), covered));
+        }
+        container.appendChild(rows);
       }
-      const set = new Set();
-      for (const [lo, hi] of window.ASTEAIN_COVERAGE) {
-        for (let cp = lo; cp <= hi; cp++) {
-          set.add(cp);
+    }
+
+    // 例文の中の未収録の字も、升と同じく灰色の豆腐に差し替える
+    function markMissingInSample(paragraph, covered) {
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) {
+        textNodes.push(walker.currentNode);
+      }
+      for (const node of textNodes) {
+        const fragment = document.createDocumentFragment();
+        let 収録済みの続き = '';
+        for (const 字 of node.textContent) {
+          if (covered.has(字.codePointAt(0)) || /\s/.test(字)) {
+            収録済みの続き += 字;
+            continue;
+          }
+          fragment.append(収録済みの続き);
+          収録済みの続き = '';
+          const span = document.createElement('span');
+          span.title = codePointLabel(字.codePointAt(0), 4);
+          markMissing(span, 字);
+          fragment.append(span);
+        }
+        fragment.append(収録済みの続き);
+        node.replaceWith(fragment);
+      }
+    }
+
+    // 区分の見出し・升・例文を作り、区分ごとの収録数を返す
+    function renderSections(covered) {
+      const 収録数の表 = {};
+      const 残り = new Set(covered); // どの区分の範囲にも入らなかった字
+      for (const 区分 of 区分一覧) {
+        const section = document.getElementById(区分.id);
+        const [start, end] = 区分.範囲;
+        let 収録数 = 0;
+        for (let cp = start; cp <= end; cp++) {
+          if (covered.has(cp)) {
+            収録数++;
+            残り.delete(cp);
+          }
+        }
+        収録数の表[区分.id] = 収録数;
+
+        section.querySelector('h3').textContent = 区分.名前 + ' '
+          + codePointLabel(start, 5) + ' ~ ' + codePointLabel(end, 5) + (区分.添え書き || '') + '　収録 ' + 収録数 + ' 字';
+        if (区分.漢字) {
+          renderKanji(document.getElementById('kanji-sets'), covered);
+        } else if (区分.一覧) {
+          renderList(section.querySelector('.glyph-sample-section'), 区分.一覧, covered);
+        } else {
+          renderRange(section.querySelector('.glyph-sample-section'), start, end, covered);
         }
       }
-      return set;
+
+      const その他 = Array.from(残り).sort((a, b) => a - b);
+      const others = document.getElementById('others');
+      others.querySelector('h3').textContent = 'その他（上の区分に入らない字）　収録 ' + その他.length + ' 字';
+      renderList(others.querySelector('.glyph-sample-section'), その他, covered);
+      収録数の表.others = その他.length;
+
+      for (const section of document.querySelectorAll('#glyph-sample-wrapper > section')) {
+        const 例文 = section.querySelector(':scope > p');
+        if (例文) {
+          markMissingInSample(例文, covered);
+        }
+      }
+      return 収録数の表;
     }
+
+    // ---------- 切り替えボタン ----------
+    // 今どれを開いているかは URL の # で持つ（#menu、#sample、#sample-kanji など）。
+    // 再読み込みしても同じ所が開き、領域を指すリンクも張れる。
+
+    // 選んでいるボタンには、オン状態のトグルキーと同じ枠線を付ける
+    function markButton(button, on) {
+      button.classList.toggle('key-active', on);
+      button.setAttribute('aria-pressed', String(on));
+    }
+
+    function buildAreaButtons(収録数の表) {
+      const container = document.getElementById('area-buttons');
+      for (const 領域 of 領域一覧) {
+        let 収録数 = 0;
+        for (const id of 領域.区分) {
+          収録数 += 収録数の表[id];
+        }
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.id = 'area-' + 領域.id;
+        button.textContent = 領域.名前 + ' ' + 収録数 + '字';
+        button.addEventListener('click', () => {
+          location.hash = 'sample-' + 領域.id;
+        });
+        container.appendChild(button);
+      }
+    }
+
+    function showFromHash() {
+      const hash = location.hash.slice(1);
+      const sampleOpen = hash.startsWith('sample');
+      document.getElementById('panel-menu').hidden = sampleOpen;
+      document.getElementById('panel-sample').hidden = !sampleOpen;
+      markButton(document.getElementById('top-menu'), !sampleOpen);
+      markButton(document.getElementById('top-sample'), sampleOpen);
+
+      let 開く領域 = 領域一覧.find((領域) => 'sample-' + 領域.id === hash);
+      if (!開く領域) {
+        開く領域 = 領域一覧[0];
+      }
+      for (const 領域 of 領域一覧) {
+        const button = document.getElementById('area-' + 領域.id);
+        if (button) { // 収録一覧を読み終えるまでは、領域のボタンがまだ無い
+          markButton(button, 領域 === 開く領域);
+        }
+      }
+      for (const section of document.querySelectorAll('#glyph-sample-wrapper > section')) {
+        section.hidden = !開く領域.区分.includes(section.id);
+      }
+    }
+
+    document.getElementById('top-menu').addEventListener('click', () => {
+      location.hash = 'menu';
+    });
+    document.getElementById('top-sample').addEventListener('click', () => {
+      location.hash = 'sample';
+    });
+    window.addEventListener('hashchange', showFromHash);
+    showFromHash();
+
+    let 未収録字を表示中 = false;
+    const missingToggle = document.getElementById('missing-toggle');
+    missingToggle.addEventListener('click', () => {
+      未収録字を表示中 = !未収録字を表示中;
+      markButton(missingToggle, 未収録字を表示中);
+      for (const 升 of 未収録の升) {
+        if (未収録字を表示中) {
+          升.span.textContent = 升.字;
+        } else {
+          升.span.textContent = '□';
+        }
+      }
+    });
 
     // woff の cmap を直接読むのが本筋（常に現物と一致する）。
     // ただし file:// で開くと fetch が弾かれるので、そのときは
-    // font_coverage.js の一覧に切り替える（無ければ未収録マークなしで表示だけする）。
+    // font_coverage.js の一覧に切り替える。
     loadCoverage('asteain.woff')
-      .catch(() => null)
+      .catch(() => coverageFromList())
       .then((covered) => {
-        covered = covered || coverageFromList();
-        renderRange('ascii-sample-list', 0x21, 0x7E, covered);
-        renderRange('latin1-sample-list', 0xA0, 0xFF, covered);
-        renderRange('kana-sample-list', 0x3041, 0x30FF, covered);
-        renderRange('kana-ext-list', 0x31F0, 0x31FF, covered);
-        renderList('kana-ext-scattered', KANA_EXT, covered);
-        renderRange('jp-symbol-list', 0x3000, 0x303F, covered);
-        renderRange('fullwidth-list', 0xFF01, 0xFF5E, covered);
-        renderRange('halfwidth-kana-list', 0xFF61, 0xFF9F, covered);
-        renderRange('pua-sample-list', 0xF2700, 0xF33FF, covered);
+        buildAreaButtons(renderSections(covered));
+        showFromHash();
       });
   </script>
   <script src="theme.js"></script>

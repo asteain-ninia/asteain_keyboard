@@ -11,7 +11,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const toolFolders = /^(アーカイブ|かな取り込みツール|figローカル編集|figma代行|autoFlater|autoPacker|fontForgePlugin|グリフsvg)\//;
 const files = execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files'], { cwd: root, encoding: 'utf8' })
   .split('\n')
-  .filter(f => /\.(html|js)$/.test(f) && !toolFolders.test(f));
+  // kanji_sets.js はガイドの組そのものの写しで、サイトの文面ではないので数えない
+  .filter(f => /\.(html|js)$/.test(f) && !toolFolders.test(f) && f !== 'kanji_sets.js');
 
 const kanjiIn = text => text.match(/[㐀-䶿一-鿿豈-﫿]/gu) ?? [];
 
