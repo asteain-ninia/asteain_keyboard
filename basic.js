@@ -16,12 +16,16 @@ function refocusTextarea() {
   textarea.focus();
 }
 
-// テキストエリアからフォーカスが外れた際、再びフォーカスを当てる。
-// ただしカスタム入力モードでは他のボタンを一切押せなくなるので奪い返さない
-// （入力操作のたびに refocusTextarea() が呼ばれるので実害はない）。
-textarea.addEventListener("blur", () => {
-  if (isCustomInputMode()) return;
-  textarea.focus();
+// ボタンを押してもフォーカスを入力欄に残す。mousedown の既定動作（ボタンへのフォーカス移動）を止める。
+// 入力欄の blur でフォーカスを奪い返す方式は採らない。Tab でリンクやボタンへ移れなくなるため。
+// カスタム入力モードは、ページ側の kbFocusTextarea がフォーカスの当て方を受け持つので触らない。
+document.addEventListener("mousedown", (event) => {
+  if (isCustomInputMode()) {
+    return;
+  }
+  if (event.target.closest("button")) {
+    event.preventDefault();
+  }
 });
 
 buttons.forEach((button) => {
