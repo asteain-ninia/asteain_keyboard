@@ -15,7 +15,6 @@
   </head>
   <body>
     <textarea id="textarea"></textarea>
-    <button type="button" onclick="copyAll(this)">コピー</button>
     <div>
       <div class="keyboardRow">
         <!--a z h i-->
@@ -138,6 +137,8 @@
         <button class="button">&#xF2F5A;</button>
       </div>
     </div>
+    <!-- コピーは打ち終えてから使うので、キーボードの下に置く -->
+    <button type="button" onclick="copyAll(this)" style="margin: 8px 0;">コピー</button>
     <a href="derleConverter_small.html">変換器</a><br />
     <script src="../basic.js"></script>
     <script src="derle.js"></script>

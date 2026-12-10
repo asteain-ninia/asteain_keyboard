@@ -9,7 +9,6 @@
 
 <body>
   <textarea id="textarea"></textarea>
-  <button type="button" onclick="copyAll(this)">コピー</button>
   <!-- 文字キーは素の .button の列。ラベルと Shift 変種は romaji_keyboard.js の
        JIS配列 が行位置から描くので、行の並びが JS との契約になる。
        挿入文字はラベルそのもの。 -->
@@ -103,6 +102,8 @@
         disabled>半角ｶﾅにする</button>
     </div>
   </div>
+  <!-- コピーは打ち終えてから使うので、キーボードの下に置く -->
+  <button type="button" onclick="copyAll(this)" style="margin: 8px 0;">コピー</button>
   <script src="kana_data.js"></script>
   <script src="romaji_keyboard.js"></script>
   <script src="../keyboard_controls.js"></script>

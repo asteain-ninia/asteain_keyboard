@@ -21,7 +21,6 @@
         <button id="toggleVrtAndHoriz" onclick="toggleTextOrientation()">
           縦書き切り替え
         </button>
-        <button type="button" onclick="copyAll(this)">コピー</button>
       </div>
 
       <div class="kb2-keyboard">
@@ -226,6 +225,8 @@
           </div>
         </div>
       </div>
+      <!-- コピーは打ち終えてから使うので、キーボードの下に置く -->
+      <button type="button" onclick="copyAll(this)" style="margin: 8px 0;">コピー</button>
     </div>
 
     <iframe src="../footer.html" frameborder="0"></iframe>

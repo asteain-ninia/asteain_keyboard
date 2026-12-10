@@ -10,7 +10,6 @@
     <button id="toggleVrtAndHoriz" onclick="toggleTextOrientation()">
       縦書き切り替え
     </button>
-    <button type="button" onclick="copyAll(this)">コピー</button>
     <div class="vertical_keyboard">
       <div class="button-container_11">
         <span class="labels"> </span>
@@ -296,6 +295,8 @@
         <button class="button">&#xF2ACA;</button>
       </div>
     </div>
+    <!-- コピーは打ち終えてから使うので、キーボードの下に置く -->
+    <button type="button" onclick="copyAll(this)" style="margin: 8px 0;">コピー</button>
     <script src="ashogu_data.js"></script>
     <script src="../compose.js"></script>
     <script src="ashogu.js"></script>

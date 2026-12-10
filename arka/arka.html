@@ -38,7 +38,6 @@
   <textarea id="textarea"></textarea>
   <div style="margin: 8px 0;">
     <button id="fontToggleBtn" type="button">フォント: asteain</button>
-    <button type="button" onclick="copyAll(this)">コピー</button>
   </div>
   <div>
     <!-- 子音4個x5行+数字3x3+1と記号: tkxs 123 +-x÷/ nvfm 456 =/ dgpb 789/ hycr shift 0 enter / zjwl shift BS enter-->
@@ -306,6 +305,8 @@
       <span class="flexibleSpacer" style="--w: 20"></span>
     </div>
   </div>
+  <!-- コピーは打ち終えてから使うので、キーボードの下に置く -->
+  <button type="button" onclick="copyAll(this)" style="margin: 8px 0;">コピー</button>
 
   <script src="../basic.js"></script>
   <script>

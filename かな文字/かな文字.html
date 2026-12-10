@@ -20,7 +20,6 @@
 
 <body>
   <textarea id="textarea"></textarea>
-  <button type="button" onclick="copyAll(this)">コピー</button>
   <!-- 五十音表は列の入れ子ではなく、QWERTY.html と同じ keyboardRow の積み重ねで表現する。
        各行は「かな10キー + 母音ラベル + 記号5キー分 + ナビ3キー分」で、列は40px単位の幅で揃う。
        行の幅が不揃いなので中央揃え (.ascii-keyboard) ではなく左揃えで積む。
@@ -166,6 +165,8 @@
         title="小書き・二重括弧を固定する (Shiftのロック)">CapsLock</button>
     </div>
   </div>
+  <!-- コピーは打ち終えてから使うので、キーボードの下に置く -->
+  <button type="button" onclick="copyAll(this)" style="margin: 8px 0;">コピー</button>
   <script src="kana_data.js"></script>
   <script src="../syllabary.js"></script>
   <script src="kana_table.js"></script>

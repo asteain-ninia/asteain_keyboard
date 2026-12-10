@@ -12,7 +12,6 @@
   </head>
   <body>
     <textarea id="textarea"></textarea>
-    <button type="button" onclick="copyAll(this)">コピー</button>
     <div class="vertical_keyboard">
       <span class="spacer">
         <div class="button-container_6">
@@ -117,6 +116,8 @@
         </div>
       </span>
     </div>
+    <!-- コピーは打ち終えてから使うので、キーボードの下に置く -->
+    <button type="button" onclick="copyAll(this)" style="margin: 8px 0;">コピー</button>
     <script src="queso_data.js"></script>
     <script src="../basic.js"></script>
     <script src="../compose.js"></script>
