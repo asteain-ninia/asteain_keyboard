@@ -115,7 +115,6 @@ textarea {
 
 .functionButton {
   writing-mode: horizontal-tb;
-  align-items: left;
   width: calc(var(--w) * 1px);
   /*数値設定の最小値は16*/
   height: 40px;
@@ -422,7 +421,8 @@ iframe[src$="footer.html"] {
   margin: 16px 0 26px;
   width: min(1100px, 92vw);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* auto-fill にして、項目の少ない変換器の並びも入力機の並びと同じ列幅にそろえる */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 14px;
 }
 
@@ -472,8 +472,7 @@ iframe[src$="footer.html"] {
   box-shadow: var(--rich-shadow-lift);
 }
 
-[data-theme="rich"] .menu hr {
-  grid-column: 1 / -1;
+[data-theme="rich"] #panel-menu hr {
   border: 0;
   height: 1px;
   background: rgba(20, 30, 40, 0.15);
