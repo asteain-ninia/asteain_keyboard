@@ -11,7 +11,9 @@ body {
   font-family: "asteain";
   display: flex;
   flex-direction: column;
-  align-items: center;
+  /* safe を付けないと、窓より広いキーボードが左右へ均等にはみ出し、左にはみ出た分へは
+     横に動かしても届かない。safe なら、はみ出すときだけ左端から並べる。 */
+  align-items: safe center;
   font-feature-settings: "palt" 1;
   /* asteain は太さが 1 つなので、見出しなどの太字指定でブラウザが線を機械的に太らせるのを止める。
      太らせると、込んだ漢字 (言・語・機 など) のすき間が埋まる。 */
