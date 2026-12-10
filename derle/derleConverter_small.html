@@ -9,8 +9,10 @@
 
 <body>
   <textarea id="textarea"></textarea>
-  <button onclick="convert()" type="button">デーレ文字に転写！</button>
-  <br />
+  <div style="margin: 8px 0;">
+    <button onclick="convert()" type="button">デーレ文字に転写！</button>
+    <button type="button" onclick="copyAll(this)">コピー</button>
+  </div>
   ラテン文字で綴られたデーレ語の文章をデーレ文字に転写します。<br />
   同じ字母が連続した場合、2文字目以降は「󲾂」に変換されます（キーボードと同じ規則。数字は対象外）。
   変換できない文字（セミコロンなど）はそのまま残ります。<br />
@@ -134,6 +136,7 @@
       document.getElementById("textarea").value = result;
     }
   </script>
+<script src="../copy.js"></script>
 <script src="../theme.js"></script>
 </body>
 

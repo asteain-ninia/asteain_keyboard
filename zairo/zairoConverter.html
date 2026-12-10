@@ -7,7 +7,10 @@
   </head>
   <body>
     <textarea id="textarea"></textarea>
-    <button onclick="convert()">ザイロ文字に転写！</button>
+    <div style="margin: 8px 0;">
+      <button onclick="convert()">ザイロ文字に転写！</button>
+      <button type="button" onclick="copyAll(this)">コピー</button>
+    </div>
     蒼山さんの求めによって作成された簡易的なテキスト転写器です。<br />
     ラテン文字で綴られた以下の言語の文章をザイロ文字に転写します。<br />
     ・ノルウェー語（ブークモール）<br />
@@ -41,6 +44,7 @@
         document.getElementById("textarea").value = resultArray.join("");
       }
     </script>
+  <script src="../copy.js"></script>
   <script src="../theme.js"></script>
 </body>
   <iframe src="../footer.html" frameborder="0"></iframe>

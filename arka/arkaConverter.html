@@ -9,9 +9,11 @@
 
 <body>
   <textarea id="textarea"></textarea>
-  <button onclick="convert()" type="button">幻字に変換！</button>
-  <button id="toggleSymbols" onclick="toggleSymbolConversion()" type="button">記号変換: オン</button>
-  <br />
+  <div style="margin: 8px 0;">
+    <button onclick="convert()" type="button">幻字に変換！</button>
+    <button id="toggleSymbols" onclick="toggleSymbolConversion()" type="button">記号変換: オン</button>
+    <button type="button" onclick="copyAll(this)">コピー</button>
+  </div>
   ラテン文字で綴られたアルカの文章を幻字に転写します。<br />
   記号変換ボタンで「+」「-」「&lt;」「&gt;」や引用符などをラテン転写のまま残すかどうか切り替えられます。<br />
   オンのときはハイフン類（-, －, ー, ｰ, ‐, ‑）を &#xF2740;(F2740)、二重引用符（&quot;）を &#xF2743;(F2743) に統一します。<br />
@@ -399,6 +401,7 @@
       document.getElementById("textarea").value = resultArray.join("");
     }
   </script>
+<script src="../copy.js"></script>
 <script src="../theme.js"></script>
 </body>
 

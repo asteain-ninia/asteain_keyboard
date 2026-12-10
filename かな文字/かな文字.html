@@ -20,6 +20,7 @@
 
 <body>
   <textarea id="textarea"></textarea>
+  <button type="button" onclick="copyAll(this)">コピー</button>
   <!-- 五十音表は列の入れ子ではなく、QWERTY.html と同じ keyboardRow の積み重ねで表現する。
        各行は「かな10キー + 母音ラベル + 記号5キー分 + ナビ3キー分」で、列は40px単位の幅で揃う。
        行の幅が不揃いなので中央揃え (.ascii-keyboard) ではなく左揃えで積む。
@@ -170,6 +171,7 @@
   <script src="kana_table.js"></script>
   <script src="../keyboard_controls.js"></script>
   <script src="../basic.js"></script>
+  <script src="../copy.js"></script>
   <script src="../theme.js"></script>
 </body>
 <iframe src="../footer.html" frameborder="0"></iframe>

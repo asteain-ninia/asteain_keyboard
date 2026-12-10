@@ -9,6 +9,7 @@
 
 <body>
   <textarea id="textarea"></textarea>
+  <button type="button" onclick="copyAll(this)">コピー</button>
   <!-- 文字キーは素の .button の列。ラベルと Shift 変種は romaji_keyboard.js の
        JIS配列 が行位置から描くので、行の並びが JS との契約になる。
        挿入文字はラベルそのもの。 -->
@@ -106,6 +107,7 @@
   <script src="romaji_keyboard.js"></script>
   <script src="../keyboard_controls.js"></script>
   <script src="../basic.js"></script>
+  <script src="../copy.js"></script>
   <script src="../theme.js"></script>
 </body>
 <iframe src="../footer.html" frameborder="0"></iframe>
