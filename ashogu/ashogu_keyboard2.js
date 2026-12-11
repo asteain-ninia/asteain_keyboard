@@ -20,7 +20,7 @@
   const STORAGE_KEY = "asteain-kb2-layout";
   const MODES = ["mobile", "desktop"];
   // ボタンの刻印は、今の表示から押したときに移る先を書く
-  const LABELS = { mobile: "PC表示に切り替え", desktop: "スマホ表示に切り替え" };
+  const LABELS = { mobile: "PC表示に切替", desktop: "スマホ表示に切替" };
 
   const textarea = document.getElementById("textarea");
   const keyboard = document.querySelector(".kb2-keyboard");

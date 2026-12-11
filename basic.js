@@ -63,9 +63,9 @@ function toggleTextOrientation() {
   const vertical = textArea.classList.toggle("vertical-text");
   const button = document.getElementById("toggleVrtAndHoriz");
   if (vertical) {
-    button.textContent = "横書き切り替え";
+    button.textContent = "横書き切替";
   } else {
-    button.textContent = "縦書き切り替え";
+    button.textContent = "縦書き切替";
   }
 }
 
