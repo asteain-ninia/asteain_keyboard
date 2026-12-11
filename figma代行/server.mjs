@@ -20,8 +20,24 @@ let lastSeen = 0;
 let client = {};
 let nextId = 1;
 
+// 受け付ける送り手を絞る。絞らないと、ブラウザで開いたほかのサイトからも命令を出せてしまう。
+// - プラグインの窓は送り元を持たない iframe なので、Origin が "null" で届く。待ち受けの 3 つの宛先はこれだけを通す。
+// - send.mjs (node の fetch) は Origin を付けない。ブラウザは別のサイトへの POST や fetch に必ず Origin を付けるので、
+//   命令と状態の宛先は Origin の無いものだけを通す。
+// - Host も見る。悪意のあるサイトが自分の名前をこの PC へ向け直すと (DNS リバインディング)、同じ送り元として
+//   Origin を付けずに届くことがあるため。
+const PLUGIN_ROUTES = new Set(['GET /next', 'POST /hello', 'POST /result']);
+const LOCAL_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, `[::1]:${PORT}`]);
+
+function allowed(request, route) {
+  if (!LOCAL_HOSTS.has(request.headers.host)) return false;
+  const origin = request.headers.origin;
+  if (request.method === 'OPTIONS' || PLUGIN_ROUTES.has(route)) return origin === 'null';
+  return origin === undefined;
+}
+
 const cors = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': 'null',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Private-Network': 'true',
@@ -53,7 +69,10 @@ function handOver() {
 
 async function handle(request, response) {
   const route = `${request.method} ${request.url}`;
-  if (request.method === 'OPTIONS') {
+  if (!allowed(request, route)) {
+    console.log(`断った: ${route} (Origin: ${request.headers.origin}, Host: ${request.headers.host})`);
+    send(response, 403, { ok: false, error: '受け付けない送り手' });
+  } else if (request.method === 'OPTIONS') {
     send(response, 204);
   } else if (route === 'GET /next') {
     lastSeen = Date.now();

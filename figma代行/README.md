@@ -12,6 +12,8 @@ Figma の API の回数制限もトークンも使わず、図面を外へ送ら
    node server.mjs
    ```
 
+   作業が終わったら止める。動いている間は、この PC の中から図面を読み書きできる口が開いたままになる。
+
 2. Figma デスクトップでプラグインを起動する (ユーザーがする)。
    - 初回だけ、メニューの Plugins → Development → Import plugin from manifest… で
      このフォルダの [manifest.json](manifest.json) を選ぶ。
@@ -138,4 +140,11 @@ send.mjs ──POST /run──▶ server.mjs ◀──GET /next── ui.html (�
 
 - プラグインの本体は Figma のサンドボックスで動き、図面を読み書きする。窓 (ui.html) がサーバーとの通信を受け持つ。
 - サーバーは 127.0.0.1 と ::1 の 38600 番で待つ。この PC の外からは届かない。
+- この PC の中でも、送り手を絞る。ブラウザで開いたほかのサイトが、同じ 38600 番へ命令を送れてしまうため。
+  - 命令 (`/run`) と状態 (`/status`) は、Origin の付かない要求だけを通す。send.mjs (node) は Origin を付けず、
+    ブラウザは別のサイトへの要求に必ず Origin を付けるので、ブラウザの外からの要求だけが通る。
+  - 待ち受けの宛先 (`/next`・`/hello`・`/result`) は、Origin が `null` の要求だけを通す。プラグインの窓は
+    送り元を持たない iframe で、Origin が `null` になる (2026-12-11 に、この絞り込みで実機のプラグインがつながることを確かめた)。
+  - Host が localhost・127.0.0.1・[::1] でない要求は断る。サイトが自分の名前をこの PC へ向け直す手口 (DNS リバインディング) への備え。
+  - 断った要求は、サーバーの出力に `断った:` で出る。
 - manifest の `devAllowedDomains` に `http://localhost:38600` を書いてあり、プラグインの通信先はそこだけ。
