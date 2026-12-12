@@ -17,6 +17,8 @@ import unicodedata
 import fontforge
 import psMat
 
+import font_info
+
 ASCENT = 1638
 BASELINE = 6  # 図面の y51 がフォントのここに載る
 SCALE = 32.0
@@ -618,12 +620,13 @@ def main():
     os.remove(tmp)
     os.rmdir(tmp_dir)
     out_sfd = os.path.join(out_dir, basename + ".sfd")
-    out_ttf = os.path.join(out_dir, basename + ".ttf")
-    out_woff = os.path.join(out_dir, basename + ".woff")
     font.save(out_sfd)
-    font.generate(out_ttf)
-    font.generate(out_woff)
     write_coverage_js(font, out_dir)
+    版 = font.version
+    # 開いたままだと、font_info.py が開き直しても同じものが返り、sfd の書き方がそろわない
+    font.close()
+    # ttf / woff の書き出しは、メタデータを入れる font_info.py に任せる (版は sfd のまま)
+    font_info.メタデータを入れて書き出す(out_sfd, 版)
     print("imported=%d -> %s / .ttf / .woff" % (imported, out_sfd))
 
 

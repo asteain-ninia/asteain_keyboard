@@ -64,7 +64,13 @@ python kana_svg_route.py rows_urls.json rows.json "../グリフsvg/かなもじ"
 #    自動生成で上書きされることがある)
 ffpython kana_import.py ../asteain.sfd "../グリフsvg/かなもじ" .. asteain family "../グリフsvg/ラテン文字/ASCII" "../グリフsvg/ラテン文字/ラテン1補助" "../グリフsvg/漢字/表題" "../グリフsvg/漢字/サイト"
 
-# ⑤ 検証
+# ⑤ 版を上げる (メタデータを書き直し、ttf/woff を再生成)。
+#    版の決め方と過去の版の表は、リポジトリ直下の フォントの版.md にある。
+#    版・制作者・URL・説明は font_info.py の中に持ち、sfd に保存される。
+#    ④ の kana_import.py も最後に font_info.py を通すが、版の数字は sfd のまま変えない。
+ffpython font_info.py ../asteain.sfd 2.9.7
+
+# ⑥ 検証
 ffpython verify_font.py ../asteain.ttf
 python bearings.py ../asteain.ttf   # 左右対称・はみ出しの実測
 python verify_input_coverage.py ../asteain.ttf  # QWERTY・50音から入力できない収録字
