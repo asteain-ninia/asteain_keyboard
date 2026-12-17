@@ -57,9 +57,9 @@ function caretAdvanceBy(value, from, count, limit) {
   return Math.min(i, limit);
 }
 
-function verticalCaretIndex(value, pos, step) {
+function verticalCaretIndex(value, pos, step, preferredColumn) {
   const start = caretLineStart(value, pos);
-  const column = caretColumn(value, start, pos);
+  const column = preferredColumn ?? caretColumn(value, start, pos);
   if (step < 0) {
     if (start === 0) return 0;
     const prevStart = value.lastIndexOf("\n", start - 2) + 1;
@@ -172,8 +172,10 @@ function pageMove(direction) {
   if (extendSelection) {
     pos = selectionFocus(textArea);
   }
+  // 途中の短い行や空行で移動元の列を失わないようにする。
+  const column = caretColumn(value, caretLineStart(value, pos), pos);
   for (let i = 0; i < PAGE_MOVE_LINES; i++) {
-    pos = verticalCaretIndex(value, pos, step);
+    pos = verticalCaretIndex(value, pos, step, column);
   }
   finishNavigation(textArea, pos, extendSelection);
 }
