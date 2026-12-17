@@ -31,6 +31,8 @@ function nextCaretIndex(value, pos) {
 }
 
 function caretLineStart(value, pos) {
+  // lastIndexOf は負の検索位置を 0 に丸める。先頭の改行は前の行ではない。
+  if (pos === 0) return 0;
   return value.lastIndexOf("\n", pos - 1) + 1;
 }
 
@@ -62,7 +64,7 @@ function verticalCaretIndex(value, pos, step) {
   const column = caretColumn(value, start, pos);
   if (step < 0) {
     if (start === 0) return 0;
-    const prevStart = value.lastIndexOf("\n", start - 2) + 1;
+    const prevStart = caretLineStart(value, start - 1);
     return caretAdvanceBy(value, prevStart, column, start - 1);
   }
   const end = caretLineEnd(value, pos);

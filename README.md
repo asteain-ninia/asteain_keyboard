@@ -29,3 +29,7 @@ https://asteain-ninia.github.io/asteain_keyboard/
 コードポイントの管理は以下のスプレッドシートで行われています。
 コメントが可能なので、必要があればお願いします。
 https://docs.google.com/spreadsheets/d/1siscXU7ot8c8WV1kuOEd0WzaqyrIUsz4ESV4EhTVfDM/edit?usp=sharing
+
+## キーボード操作のテスト
+
+`node --test test/*.test.cjs` で、画面上の編集キーのテストを実行できます。追加パッケージは不要です。
