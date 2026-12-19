@@ -355,7 +355,7 @@ ASCII の字は 2025-10 に手作業で取り込んだもので、E・U・N・i�
 [latin_group_route.py](latin_group_route.py) で切り出す。図面を取るところからコミットまでの手順は、スキル
 [kanji-import](../.claude/skills/kanji-import/SKILL.md) にまとめてある。ここには道具の決まりを書く。
 
-収録した字数と 1 日あたりの平均作字数は `python kanji_progress.py` で出る。
+収録した字数と 1 日あたりの平均作字数は `python kanji_progress.py` で出る。漢字 (2026-11-28 から) と、フォント全体 (2024-03-02 から。asteain.ttf の、文字コードが付いて輪郭のある字形の数) の 2 行が出る。
 どの段まで収録したかは、`グリフsvg/漢字/<組>` の図面と [kanji_sets.js](../kanji_sets.js) の段で分かる。
 
 - **出力先のフォルダは、字の組ごとに分ける** (`グリフsvg/漢字/表題`、`グリフsvg/漢字/サイト`、`グリフsvg/漢字/1年` …)。
