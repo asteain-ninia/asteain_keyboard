@@ -3,7 +3,9 @@
 //   node send.mjs wait [版]                      … つながるまで待つ。版を書くと、その版以上の本体 (code.js の VERSION) を待つ
 //   node send.mjs inspect [引数.json]            … 開いているファイルを読む (ページ・レイヤーの一覧)
 //   node send.mjs add-set <組の名前> <ページ名>  … guide-sets.mjs の組のガイドとお手本を足す
-//   node send.mjs remove-page <ページ名>         … この道具が作ったガイドの組だけのページを消す (作り直すとき。ユーザーに聞いてから使う)
+//   node send.mjs open-gap <ページ名> [--do]    … 段の 10 字目と 11 字目の間に 1 升空ける。--do が無ければ、動かすものを数えるだけ
+//   node send.mjs paint <ページ名>               … ガイドの升の色を、段の左端から数えた升目で雛形に合わせて塗り直す
+//   node send.mjs remove-page <ページ名>     … この道具が作ったガイドの組だけのページを消す (作り直すとき。ユーザーに聞いてから使う)
 //   node send.mjs snapshot <ノードID> <出力.png|.svg> … レイヤーを画像にして保存する。.svg ならレイヤー名を id に入れた SVG
 // inspect の引数は { "page": "ラテン文字", "path": ["ガイド", "大文字"], "depth": 1, "limit": 60 } の形。
 import fs from 'node:fs';
@@ -47,6 +49,14 @@ if (command === 'status') {
     throw Error(`使い方: node send.mjs add-set <${Object.keys(SETS).join('|')}> <ページ名>`);
   }
   console.log(JSON.stringify(await run('addGuideSet', { setName, page, rows: SETS[setName] }), null, 1));
+} else if (command === 'open-gap') {
+  const [page, mode] = rest;
+  if (!page || (mode && mode !== '--do')) {
+    throw Error('使い方: node send.mjs open-gap <ページ名> [--do]');
+  }
+  console.log(JSON.stringify(await run('openRowGap', { page, dryRun: mode !== '--do' }), null, 1));
+} else if (command === 'paint') {
+  console.log(JSON.stringify(await run('paintGuide', { page: rest[0] }), null, 1));
 } else if (command === 'remove-page') {
   console.log(JSON.stringify(await run('removeGuidePage', { page: rest[0] }), null, 1));
 } else if (command === 'snapshot') {

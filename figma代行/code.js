@@ -1,17 +1,21 @@
 "use strict";
 // 橋渡しサーバーから届いた命令を、開いている Figma のファイルに対して実行する。
-// 命令は下の commands にあるものだけ。読む命令、足す命令と、この道具が作ったガイドだけのページを消す命令を置く。
-// ユーザーが描いたものを消す・書き換える命令は作らない (図面は git の外にあり、戻す手段が Figma の取り消ししか無い)。
+// 命令は下の commands にあるものだけ。読む命令、足す命令、段の真ん中に空きを入れる命令と、
+// この道具が作ったガイドだけのページを消す命令を置く。
+// ユーザーが描いたものを消す・形を書き換える命令は作らない (図面は git の外にあり、戻す手段が Figma の取り消ししか無い)。
+// 描いたものに触るのは openRowGap だけで、升といっしょに横へずらすだけ。
 // 消すのは、足す命令が途中で失敗したときの作りかけと、removeGuidePage が確かめたページだけ。
 // 届いた文字列をコードとして実行する命令も作らない。
 
 const CELL_W = 56;
 const ROW_PITCH = 128; // 升の高さ 64 の上に、お手本の段が挟まる
 const SAMPLE_RISE = 61; // お手本はガイドの 61 上に置く
+const HALF_ROW = 10; // 段の 10 字目と 11 字目の間に、1 升ぶんの空きを入れる
+const BAND_BOTTOM = 96; // 升の上端からここまでを、その升の縦の帯とする (latin_group_route.py と同じ)
 // 升とお手本の雛形。「ラテン文字」ページの ASCII の大文字の段から複製する。
 const TEMPLATE = { page: "ラテン文字", guide: "ガイド", samples: "文字配列", row: "大文字" };
 // この本体の版。書き換えたら上げる。プラグインを実行し直したかどうかを send.mjs の側で見分ける。
-const VERSION = 6;
+const VERSION = 8;
 
 figma.showUI(__html__, { width: 300, height: 110 });
 
@@ -35,7 +39,87 @@ figma.ui.onmessage = async (job) => {
   figma.ui.postMessage(reply);
 };
 
-const commands = { inspect, addGuideSet, removeGuidePage, snapshot };
+const commands = { inspect, addGuideSet, openRowGap, paintGuide, removeGuidePage, snapshot };
+
+// 段の c 字目 (0 から) が、左端から数えて何升目 (0 から) に置かれるか。10 字目と 11 字目の間に 1 升ぶん空ける。
+function slotOf(c) {
+  if (c < HALF_ROW) {
+    return c;
+  }
+  return c + 1;
+}
+
+function columnOffset(c) {
+  return slotOf(c) * CELL_W;
+}
+
+// 升の雛形。「ラテン文字」ページの ASCII の大文字の段の 26 升を、左から順に並べたもの。
+// 雛形の升は隣どうしで色が違う。足す升の色は、段の左端から数えた升目 (空きも 1 升と数える) で雛形から選ぶ。
+function templateCellsOf(templateGuide) {
+  const templateRow = childNamed(templateGuide, TEMPLATE.row);
+  const templateCells = templateRow.children.slice().sort((a, b) => a.x - b.x);
+  for (const cell of templateCells) {
+    if (cell.width !== CELL_W) {
+      throw new Error(`升の雛形「${cell.name}」の幅が ${cell.width} (期待 ${CELL_W})`);
+    }
+  }
+  return templateCells;
+}
+
+// 升の色を、雛形の升の色に塗り直す。升の中の四角は、雛形と同じ並び・同じ位置と大きさのはず。
+// 塗り直したら true を返す。
+function paintCell(cell, model) {
+  const parts = cell.children;
+  const models = model.children;
+  if (parts.length !== models.length) {
+    throw new Error(`升「${cell.name}」の中身が ${parts.length} 個で、雛形「${model.name}」の ${models.length} 個と違う`);
+  }
+  let changed = false;
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    const m = models[i];
+    const same = part.x - cell.x === m.x - model.x && part.y - cell.y === m.y - model.y
+      && part.width === m.width && part.height === m.height;
+    if (!same) {
+      throw new Error(`升「${cell.name}」の ${i + 1} 番目の四角が、雛形「${model.name}」と位置か大きさが違う`);
+    }
+    if (JSON.stringify(part.fills) !== JSON.stringify(m.fills) || JSON.stringify(part.strokes) !== JSON.stringify(m.strokes)) {
+      part.fills = m.fills;
+      part.strokes = m.strokes;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+// ページのガイドの升を、段の左端から数えた升目の色に塗り直す。塗り直した升の数を返す。
+async function paintGuideCells(page) {
+  const templateCells = templateCellsOf(nearTop(await findPage(TEMPLATE.page), TEMPLATE.guide));
+  let painted = 0;
+  for (const guide of page.findAll((n) => n.type === "GROUP" && n.name.startsWith("追加ガイド（"))) {
+    for (const row of guide.children) {
+      const cells = row.children.slice().sort((a, b) => a.x - b.x);
+      for (const cell of cells) {
+        const slot = Math.round((cell.x - cells[0].x) / CELL_W);
+        if (paintCell(cell, templateCells[slot % templateCells.length])) {
+          painted += 1;
+        }
+      }
+    }
+  }
+  return painted;
+}
+
+// 塗り直す。ページのガイドの升の色を、段の左端から数えた升目 (空きも 1 升と数える) で雛形に合わせる。
+// args: { page }
+async function paintGuide(args) {
+  const page = await findPage(args.page);
+  const painted = await paintGuideCells(page);
+  if (typeof figma.commitUndo === "function") {
+    figma.commitUndo();
+  }
+  return { page: page.name, painted };
+}
 
 async function findPage(name) {
   const page = figma.root.children.find((p) => p.name === name);
@@ -144,17 +228,10 @@ async function addGuideSet(args) {
   if (!templateGuide || !templateSamples) {
     throw new Error(`「${TEMPLATE.page}」に「${TEMPLATE.guide}」か「${TEMPLATE.samples}」が無い`);
   }
-  const templateRow = childNamed(templateGuide, TEMPLATE.row);
-  // 雛形の升は隣どうしで色が違う。左から順に使い回して、足す升も隣と色が変わるようにする。
-  const templateCells = templateRow.children.slice().sort((a, b) => a.x - b.x);
+  const templateCells = templateCellsOf(templateGuide);
   const templateText = childNamed(templateSamples, TEMPLATE.row);
   if (templateText.type !== "TEXT" || templateText.fontName === figma.mixed) {
     throw new Error("お手本の雛形が、書体 1 つの文字レイヤーではない");
-  }
-  for (const cell of templateCells) {
-    if (cell.width !== CELL_W) {
-      throw new Error(`升の雛形「${cell.name}」の幅が ${cell.width} (期待 ${CELL_W})`);
-    }
   }
   await figma.loadFontAsync(templateText.fontName);
 
@@ -203,11 +280,11 @@ async function addGuideSet(args) {
       for (let c = 0; c < args.rows[r].chars.length; c++) {
         const ch = args.rows[r].chars[c];
         const name = `${ch} U+${ch.codePointAt(0).toString(16).toUpperCase()}`;
-        const cell = templateCells[c % templateCells.length].clone();
+        const cell = templateCells[slotOf(c) % templateCells.length].clone();
         made.push(cell);
         page.appendChild(cell);
         cell.name = name;
-        cell.x = originX + c * CELL_W;
+        cell.x = originX + columnOffset(c);
         cell.y = guideY + r * ROW_PITCH;
         cells.push(cell);
 
@@ -218,7 +295,7 @@ async function addGuideSet(args) {
         text.textAutoResize = "WIDTH_AND_HEIGHT";
         text.letterSpacing = { value: 0, unit: "PIXELS" };
         text.characters = ch;
-        text.x = originX + c * CELL_W + (CELL_W - text.width) / 2;
+        text.x = originX + columnOffset(c) + (CELL_W - text.width) / 2;
         text.y = guideY - SAMPLE_RISE + r * ROW_PITCH;
         texts.push(text);
       }
@@ -255,6 +332,113 @@ async function addGuideSet(args) {
     guide: describe(guide, 0, 0),
     samples: describe(samples, 0, 0),
   };
+}
+
+// 動かす。ページのガイドの各段で、10 字目と 11 字目の間に 1 升ぶんの空きを入れる。
+// 11 字目から右の升とお手本と、その升に描いてある図形を、1 升ぶん右へずらす。
+// 描いた図形がどの升のものかは、見た目の範囲の中心が載っている升で決める (取り込みの latin_group_route.py と同じ)。
+// args: { page, dryRun }。dryRun なら動かさずに、動かすものの数と、空きを入れる境目をまたぐ図形を返す。
+async function openRowGap(args) {
+  const page = await findPage(args.page);
+  const isGuide = (n) => n.type === "GROUP" && n.name.startsWith("追加ガイド（");
+  const isSamples = (n) => n.type === "GROUP" && n.name.startsWith("お手本文字（");
+  const boundsOf = (n) => n.absoluteRenderBounds || n.absoluteBoundingBox;
+
+  const textsByName = new Map();
+  for (const group of page.findAll(isSamples)) {
+    for (const text of group.children) {
+      if (textsByName.has(text.name)) {
+        throw new Error(`お手本「${text.name}」がページに 2 つある`);
+      }
+      textsByName.set(text.name, text);
+    }
+  }
+
+  const rows = [];
+  const alreadyOpen = [];
+  const moving = [];
+  for (const guide of page.findAll(isGuide)) {
+    for (const row of guide.children) {
+      const cells = row.children.slice().sort((a, b) => a.x - b.x);
+      if (cells.length <= HALF_ROW) {
+        continue;
+      }
+      if (cells[HALF_ROW].x - cells[HALF_ROW - 1].x > CELL_W + 0.5) {
+        alreadyOpen.push(row.name);
+        continue;
+      }
+      const box = cells[0].absoluteBoundingBox; // 升の枠そのもの (線の太りを含めない)
+      rows.push({
+        name: row.name,
+        top: box.y,
+        boundary: box.x + HALF_ROW * CELL_W,
+        right: box.x + cells.length * CELL_W,
+      });
+      for (const cell of cells.slice(HALF_ROW)) {
+        moving.push(cell);
+        const text = textsByName.get(cell.name);
+        if (!text) {
+          throw new Error(`升「${cell.name}」のお手本が無い`);
+        }
+        moving.push(text);
+      }
+    }
+  }
+  const cellCount = moving.length / 2;
+
+  const drawings = [];
+  const straddling = [];
+  const undecided = [];
+  for (const node of page.children) {
+    if (isGuide(node) || isSamples(node)) {
+      continue;
+    }
+    const b = boundsOf(node);
+    if (!b) {
+      continue;
+    }
+    if (b.width > 2 * CELL_W || b.height > BAND_BOTTOM) {
+      undecided.push({ id: node.id, name: node.name, x: b.x, y: b.y, width: b.width, height: b.height });
+      continue;
+    }
+    const cx = b.x + b.width / 2;
+    const cy = b.y + b.height / 2;
+    const row = rows.find((r) => r.top <= cy && cy < r.top + BAND_BOTTOM);
+    if (!row) {
+      continue;
+    }
+    const moves = row.boundary <= cx && cx < row.right;
+    if (b.x < row.boundary && row.boundary < b.x + b.width) {
+      straddling.push({ id: node.id, name: node.name, row: row.name, x: b.x, width: b.width, moves });
+    }
+    if (moves) {
+      drawings.push(node);
+    }
+  }
+
+  const result = {
+    page: page.name,
+    rows: rows.length,
+    alreadyOpen,
+    cells: cellCount,
+    drawings: drawings.length,
+    straddling,
+    undecided,
+  };
+  if (args.dryRun) {
+    return result;
+  }
+  if (undecided.length > 0) {
+    throw new Error(`どの升のものか決められない図形が ${undecided.length} 個あるので、動かさない`);
+  }
+  for (const node of moving.concat(drawings)) {
+    node.x += CELL_W;
+  }
+  result.painted = await paintGuideCells(page); // 升目が 1 つずれたので、右半分の升の色が入れ替わる
+  if (typeof figma.commitUndo === "function") {
+    figma.commitUndo(); // ページ 1 枚ぶんを、Figma の取り消し 1 回ぶんにする
+  }
+  return result;
 }
 
 // 消す。ガイドを作り直すために、この道具が作ったガイドの組だけが入っているページを消す。
