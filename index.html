@@ -189,22 +189,23 @@
     ];
 
     // 区分の一覧。id は上の section の id。各区分の見出しと升は、ここから作る。
+    // 範囲は [始め, 終わり] の並びで、飛び地のある文字は 2 つ以上持つ。
     // 範囲は 16 字ずつの段で並べ、一覧があればその字だけを並べる。漢字は組ごとに並べる。
     const 区分一覧 = [
-      { id: 'ascii', 名前: 'ASCII', 範囲: [0x21, 0x7E] },
-      { id: 'latin1', 名前: 'ラテン1補助', 範囲: [0xA0, 0xFF] },
-      { id: 'kana', 名前: 'ひらがな/カタカナ', 範囲: [0x3041, 0x30FF] },
-      { id: 'kana-ext', 名前: 'かな拡張', 範囲: [0x31F0, 0x31FF] },
-      { id: 'kana-ext-scattered', 名前: 'かな拡張A・B', 範囲: [0x1B120, 0x1B167], 一覧: KANA_EXT, 添え書き: '（飛び飛び）' },
-      { id: 'halfwidth-kana', 名前: '半角カタカナ・和文記号', 範囲: [0xFF61, 0xFF9F] },
-      { id: 'kanji', 名前: '漢字', 範囲: [0x4E00, 0x9FFF], 漢字: true },
-      { id: 'jp-symbol', 名前: '和字記号', 範囲: [0x3000, 0x303F] },
-      { id: 'fullwidth', 名前: '全角形', 範囲: [0xFF01, 0xFF5E] },
-      { id: 'arka', 名前: '幻字', 範囲: [0xF2700, 0xF27FF] },
-      { id: 'ashogu', 名前: '新体アソーグ文字', 範囲: [0xF2A00, 0xF2AFF] },
-      { id: 'zairo', 名前: 'ザイロ文字', 範囲: [0xF2BB0, 0xF2BDF] },
-      { id: 'queso', 名前: '新笈霜語', 範囲: [0xF2D00, 0xF2D6F] },
-      { id: 'derle', 名前: 'デーレ文字', 範囲: [0xF2F00, 0xF2FCF] },
+      { id: 'ascii', 名前: 'ASCII', 範囲: [[0x21, 0x7E]] },
+      { id: 'latin1', 名前: 'ラテン1補助', 範囲: [[0xA0, 0xFF]] },
+      { id: 'kana', 名前: 'ひらがな/カタカナ', 範囲: [[0x3041, 0x30FF]] },
+      { id: 'kana-ext', 名前: 'かな拡張', 範囲: [[0x31F0, 0x31FF]] },
+      { id: 'kana-ext-scattered', 名前: 'かな拡張A・B', 範囲: [[0x1B120, 0x1B167]], 一覧: KANA_EXT, 添え書き: '（飛び飛び）' },
+      { id: 'halfwidth-kana', 名前: '半角カタカナ・和文記号', 範囲: [[0xFF61, 0xFF9F]] },
+      { id: 'kanji', 名前: '漢字', 範囲: [[0x4E00, 0x9FFF]], 漢字: true },
+      { id: 'jp-symbol', 名前: '和字記号', 範囲: [[0x3000, 0x303F]] },
+      { id: 'fullwidth', 名前: '全角形', 範囲: [[0xFF01, 0xFF5E]] },
+      { id: 'arka', 名前: '幻字', 範囲: [[0xF2700, 0xF27FF]] },
+      { id: 'ashogu', 名前: '新体アソーグ文字', 範囲: [[0xF2A00, 0xF2ACF]] },
+      { id: 'zairo', 名前: 'ザイロ文字', 範囲: [[0xF2AD0, 0xF2AFF], [0xF2BB0, 0xF2BDF]] },
+      { id: 'queso', 名前: '新笈霜語', 範囲: [[0xF2D00, 0xF2D6F]] },
+      { id: 'derle', 名前: 'デーレ文字', 範囲: [[0xF2F00, 0xF2FCF]] },
     ];
 
     // 領域の切り替えボタン。1 つのボタンで、近い区分をまとめて出す。
@@ -411,24 +412,28 @@
       const 残り = new Set(covered); // どの区分の範囲にも入らなかった字
       for (const 区分 of 区分一覧) {
         const section = document.getElementById(区分.id);
-        const [start, end] = 区分.範囲;
         let 収録数 = 0;
-        for (let cp = start; cp <= end; cp++) {
-          if (covered.has(cp)) {
-            収録数++;
-            残り.delete(cp);
+        for (const [start, end] of 区分.範囲) {
+          for (let cp = start; cp <= end; cp++) {
+            if (covered.has(cp)) {
+              収録数++;
+              残り.delete(cp);
+            }
           }
         }
         収録数の表[区分.id] = 収録数;
 
+        const 範囲の見出し = 区分.範囲.map(([start, end]) => codePointLabel(start, 5) + ' ~ ' + codePointLabel(end, 5)).join('・');
         section.querySelector('h3').textContent = 区分.名前 + ' '
-          + codePointLabel(start, 5) + ' ~ ' + codePointLabel(end, 5) + (区分.添え書き || '') + '　収録 ' + 収録数 + ' 字';
+          + 範囲の見出し + (区分.添え書き || '') + '　収録 ' + 収録数 + ' 字';
         if (区分.漢字) {
           renderKanji(document.getElementById('kanji-sets'), covered);
         } else if (区分.一覧) {
           renderList(section.querySelector('.glyph-sample-section'), 区分.一覧, covered);
         } else {
-          renderRange(section.querySelector('.glyph-sample-section'), start, end, covered);
+          for (const [start, end] of 区分.範囲) {
+            renderRange(section.querySelector('.glyph-sample-section'), start, end, covered);
+          }
         }
       }
 
